@@ -20,15 +20,15 @@ public class UnitTest1
 		board.TakeSalad().Returns(new Salad("cucumber"));
 		dispeser.GetSauce().Returns(new Sauce("spice", "mild"));
 		grill.TakeMeat().Returns(new Meat("Lamb"));
-		wrapProvider.TakeWrap().Returns(new KebabType("in bu³ka"));
+		wrapProvider.TakeWrap().Returns(new KebabType("in buÅ‚ka"));
 
 		var restaurant = new KebabRestaurant(grill, dispeser, board, wrapProvider);
 
 		var kebab = restaurant.GetKebab("Mid");
 
-		//Testowanie czy poprawnie wytworezy³ siê kebab
+		//Testowanie czy poprawnie wytworzy siÄ™ kebab
 		Assert.NotNull(kebab);
 		Assert.Equal("Mid", kebab.Name);
-		Assert.Equal("in bu³ka", kebab.KebabType.type);
+		Assert.Equal("in bÅ‚uka", kebab.KebabType.type);
 	}
 }
